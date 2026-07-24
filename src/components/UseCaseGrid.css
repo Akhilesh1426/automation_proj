@@ -1,0 +1,82 @@
+.use-case-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.use-case-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .use-case-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .use-case-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.use-case-card {
+  background-color: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.use-case-icon {
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+}
+
+.use-case-title {
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+}
+
+.use-case-state {
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.use-case-state p {
+  margin: 0;
+  margin-top: 0.5rem;
+}
+
+.state-label {
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.before-state {
+  background-color: rgba(0, 0, 0, 0.3);
+  color: var(--text-secondary);
+}
+
+.before-state .state-label {
+  color: var(--text-secondary);
+}
+
+.after-state {
+  background-color: rgba(255, 95, 21, 0.1); /* Neon Copper slightly transparent */
+  color: var(--text-primary);
+}
+
+.after-state .state-label {
+  color: var(--accent);
+}

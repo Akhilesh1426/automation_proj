@@ -1,0 +1,60 @@
+.final-cta-section {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.final-cta-section::before {
+  content: '';
+  position: absolute;
+  bottom: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(circle, rgba(0,102,255,0.08) 0%, rgba(10,14,23,0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.final-cta-container {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 4rem;
+}
+
+.final-cta-container .heading-xl {
+  margin: 0;
+}
+
+.final-cta-container .text-lg {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.cta-wrapper {
+  margin-top: 2rem;
+}
+
+.btn-large {
+  font-size: 1.125rem;
+  padding: 1rem 2.5rem;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 2rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}

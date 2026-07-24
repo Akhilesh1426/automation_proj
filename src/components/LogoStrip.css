@@ -1,0 +1,36 @@
+.logo-strip-section {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border-inverse);
+}
+
+.logo-strip-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.logo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-inverse-secondary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.logo-item:hover {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .logo-strip-container {
+    gap: 1.5rem;
+    justify-content: center;
+  }
+}
