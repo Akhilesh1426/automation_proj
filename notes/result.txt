@@ -1,0 +1,161 @@
+AI Automation Lead Platform - Implementation Result
+===================================================
+
+Project purpose
+---------------
+This project is an AI automation agency landing page that now functions as a
+lead-generation platform. Visitors can complete a Nova automation audit and
+book a consultation. The browser sends the interactions to a FastAPI backend,
+which stores sessions, leads, consultations, and analytics in PostgreSQL.
+
+Architecture
+------------
+React + Vite frontend
+        |
+        | HTTP JSON API
+        v
+FastAPI backend
+        |
+        +-- SQLAlchemy models -> PostgreSQL
+        +-- scoring service -> Nova recommendations
+        +-- email service -> admin and client notifications
+        +-- analytics events -> platform reporting
+
+Technology used
+---------------
+- Frontend: React 19, Vite, Framer Motion, Lucide React.
+- Backend: Python, FastAPI, Pydantic v2, pydantic-settings, SQLAlchemy.
+- Database: PostgreSQL 16.
+- Operational tooling: Docker, Docker Compose, pgAdmin.
+- Email: SMTP through Python's smtplib. Without SMTP credentials it logs a
+  mock notification instead of failing the booking flow.
+- Safety and reliability: request validation, CORS, rate limiting with SlowAPI,
+  request/error logging, and API error responses.
+
+Main user flows
+---------------
+1. Nova audit
+   - Opening Nova sends POST /new-session.
+   - The backend creates a nova_sessions row and an analytics event.
+   - Each answer is submitted through POST /nova/answer.
+   - The scoring engine in backend/app/services/scoring.py calculates the
+     automation score, time savings, recommendations, and priority on the
+     final answer.
+   - Results are stored with the session, then rendered by the React widget.
+   - The frontend does not calculate the report locally.
+
+2. Consultation booking
+   - The booking form sends POST /leads/book.
+   - The backend validates the name, email, phone, industry, bottleneck, and
+     preferred meeting time.
+   - It creates Lead and ConsultationRequest records and associates the Nova
+     session when the visitor completed an audit.
+   - It records a consultation_submitted analytics event.
+   - The email service sends an admin notification and client confirmation.
+
+Backend API
+-----------
+- POST /new-session: starts a Nova session and returns the first question.
+- POST /nova/answer: stores an answer and returns the next question or report.
+- POST /nova/finish: returns an already-completed Nova report.
+- POST /leads/book: stores a lead and consultation request.
+- GET /leads: lists leads for a future admin dashboard.
+- GET /leads/{lead_id}: returns one lead.
+- GET /consultations: lists consultation requests.
+- PATCH /consultation/status: updates consultation status.
+- DELETE /lead/{lead_id}: deletes a lead.
+- GET /statistics: returns visitor, conversion, score, hours, industry, and
+  service analytics.
+- GET /health: returns backend health status.
+
+Interactive API documentation is available at:
+http://localhost:8000/docs
+
+Important implementation files
+------------------------------
+- src/components/NovaChatWidget.jsx: Nova UI connected to the backend.
+- src/components/ConsultationBooking.jsx: real booking form submission.
+- src/lib/api.js: shared frontend API client and error handling.
+- backend/app/main.py: FastAPI application, CORS, logging, rate limiting, and
+  database initialization.
+- backend/app/api/endpoints.py: API routes and request orchestration.
+- backend/app/models/models.py: leads, Nova sessions, consultations, admins,
+  and analytics database models.
+- backend/app/schemas/schemas.py: validated API request and response schemas.
+- backend/app/services/scoring.py: isolated rules-based automation scoring.
+- backend/app/services/email.py: SMTP email notifications.
+- backend/app/services/analytics.py: analytics event recording.
+- backend/app/core/config.py: environment-based settings. This now uses
+  SettingsConfigDict, which is the correct configuration object for
+  pydantic-settings BaseSettings.
+
+Environment configuration
+-------------------------
+Copy backend/.env.example to backend/.env before using real SMTP credentials.
+Configure these values for a deployed environment:
+
+DATABASE_URL
+SMTP_HOST
+SMTP_PORT
+SMTP_USERNAME
+SMTP_PASSWORD
+FROM_EMAIL
+ADMIN_EMAIL
+SECRET_KEY
+FRONTEND_URL
+CORS_ORIGINS
+
+For the frontend, copy .env.example to .env if the API does not run at the
+default address. Set VITE_API_BASE_URL to the public backend URL.
+
+Run with Docker (recommended)
+-----------------------------
+1. Install Docker Desktop.
+2. From the project root, run:
+
+   docker compose up --build
+
+3. Open the frontend at http://localhost:5173.
+4. Open backend Swagger documentation at http://localhost:8000/docs.
+5. Open pgAdmin at http://localhost:5050.
+   Email: admin@example.com
+   Password: admin
+
+Docker Compose starts four services:
+- frontend: React/Vite application on port 5173.
+- backend: FastAPI application on port 8000.
+- db: PostgreSQL database on port 5432.
+- pgadmin: database administration UI on port 5050.
+
+Run locally without Docker
+--------------------------
+Frontend:
+1. npm install
+2. npm run dev
+
+Backend:
+1. cd backend
+2. Create and activate a Python 3.11 virtual environment.
+3. pip install -r requirements.txt
+4. Copy .env.example to .env and set DATABASE_URL.
+5. uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+Verification performed
+----------------------
+- Parsed all backend Python source files successfully.
+- Ran npm run build successfully; the React production build completed.
+- The build reported one pre-existing CSS warning involving the unsupported
+  :toContain pseudo-class in the existing log styling. It does not block the
+  application build and was not part of this platform implementation.
+- Direct local FastAPI startup was not performed because the current host
+  Python environment does not have the backend dependencies installed. Docker
+  installs them from backend/requirements.txt.
+
+Future extension points
+-----------------------
+- Replace the rule-based scoring or questionnaire with an LLM-backed Nova
+  service while preserving the frontend API contract.
+- Add Alembic database migrations before production deployments.
+- Add authentication to protect the admin endpoints.
+- Integrate Google Calendar, WhatsApp Business API, a CRM, Redis, and Celery
+  workers through separate services without changing the lead-capture flow.

@@ -39,13 +39,12 @@
   opacity: 0.9;
 }
 
-.cta-wrapper {
+.final-cta-group {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
   margin-top: 2rem;
-}
-
-.btn-large {
-  font-size: 1.125rem;
-  padding: 1rem 2.5rem;
 }
 
 .footer-bottom {

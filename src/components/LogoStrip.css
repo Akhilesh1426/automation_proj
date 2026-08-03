@@ -1,36 +1,60 @@
-.logo-strip-section {
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--border-inverse);
+.industries-section {
+  padding: 5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.logo-strip-container {
+.industries-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 3rem;
-  flex-wrap: wrap;
-}
-
-.logo-item {
-  display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 0.5rem;
-  color: var(--text-inverse-secondary);
-  font-weight: 600;
-  font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  opacity: 0.7;
-  transition: opacity 0.2s ease;
 }
 
-.logo-item:hover {
-  opacity: 1;
+.section-eyebrow {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.industries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.25rem;
+}
+
+.industry-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.01);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: default;
+}
+
+.industry-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.industry-name {
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 500;
 }
 
 @media (max-width: 768px) {
-  .logo-strip-container {
-    gap: 1.5rem;
-    justify-content: center;
+  .industries-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .industries-grid {
+    grid-template-columns: 1fr;
   }
 }

@@ -3,6 +3,10 @@ import { motion } from 'framer-motion';
 import './FinalCtaSection.css';
 
 export default function FinalCtaSection() {
+  const scrollToBooking = () => {
+    document.getElementById('book-consultation')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section className="section bg-dark bg-tech-dots final-cta-section">
       <motion.div 
@@ -12,21 +16,29 @@ export default function FinalCtaSection() {
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <h2 className="heading-xl">Ready to stop losing customers to slow replies?</h2>
-        <p className="text-lg">Join 20+ local businesses running on autopilot.</p>
+        <span className="section-eyebrow text-accent font-mono">ACTION PLAN</span>
+        <h2 className="heading-xl final-headline">Ready to Automate Your Business?</h2>
+        <p className="text-lg final-subtext">Let's audit your manual processes and build automation. Book a free 30-min consultation call today.</p>
         
-        <div className="cta-wrapper">
+        <div className="cta-wrapper final-cta-group">
           <button 
-            className="btn btn-primary btn-large"
+            className="btn btn-primary"
             onClick={() => window.dispatchEvent(new Event('open-nova-chat'))}
           >
             Talk to Nova
+          </button>
+          
+          <button 
+            className="btn btn-secondary"
+            onClick={scrollToBooking}
+          >
+            Book Free Consultation
           </button>
         </div>
       </motion.div>
       
       <div className="footer-bottom container">
-        <p>&copy; {new Date().getFullYear()} Automation Startup. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} AI Automation Agency. All rights reserved.</p>
       </div>
     </section>
   );
