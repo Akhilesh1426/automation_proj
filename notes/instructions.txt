@@ -1,0 +1,583 @@
+AI Automation Agency Backend - Phase 1
+Objective
+
+Transform the current landing page into a fully functional lead generation platform.
+
+Every interaction with Nova and every consultation booking must be stored, tracked, and accessible through a backend API.
+
+The backend should be production-ready, modular, scalable, and designed so that future AI integrations require minimal changes.
+
+Overall Architecture
+
+Frontend
+
+↓
+
+FastAPI Backend
+
+↓
+
+PostgreSQL Database
+
+↓
+
+Email Service
+
+↓
+
+Admin Dashboard
+
+↓
+
+Future CRM Integrations
+
+Tech Stack
+
+Backend
+
+FastAPI
+
+Python
+
+SQLAlchemy
+
+Alembic
+
+PostgreSQL
+
+Pydantic
+
+Docker
+
+Frontend
+
+React
+
+Future
+
+Redis
+
+Celery
+
+OpenAI
+
+WhatsApp Business API
+
+Google Calendar
+
+Backend Folder Structure
+backend/
+
+app/
+
+api/
+
+models/
+
+schemas/
+
+services/
+
+database/
+
+core/
+
+utils/
+
+routers/
+
+middleware/
+
+emails/
+
+nova/
+
+analytics/
+
+main.py
+
+requirements.txt
+
+Dockerfile
+
+docker-compose.yml
+
+Keep code modular.
+
+Avoid putting business logic inside route handlers.
+
+Database Design
+
+Create the following tables.
+
+Leads
+
+Store every visitor.
+
+Fields
+
+id
+
+uuid
+
+created_at
+
+updated_at
+
+owner_name
+
+business_name
+
+email
+
+phone
+
+industry
+
+biggest_problem
+
+meeting_time
+
+status
+
+source
+
+ip_address
+
+user_agent
+
+estimated_hours_saved
+
+automation_score
+
+notes
+
+Nova Sessions
+
+Every visitor that opens Nova gets a session.
+
+Fields
+
+session_id
+
+lead_id
+
+started_at
+
+completed_at
+
+industry_selected
+
+lead_volume
+
+communication_channels
+
+manual_processes
+
+estimated_hours
+
+automation_score
+
+recommended_services
+
+conversation_json
+
+completed
+
+Consultation Requests
+
+Fields
+
+id
+
+lead_id
+
+requested_time
+
+status
+
+calendar_event
+
+assigned_to
+
+created_at
+
+Admin Users
+
+Prepare for future login.
+
+id
+
+name
+
+email
+
+password_hash
+
+role
+
+Nova Backend
+
+Nova should stop being a frontend-only questionnaire.
+
+Create backend endpoints.
+
+POST
+
+/new-session
+
+returns
+
+session id
+
+POST
+
+/nova/answer
+
+Accepts
+
+session id
+
+question id
+
+selected answer
+
+Returns
+
+next question
+
+estimated score updates
+
+recommended automations
+
+POST
+
+/nova/finish
+
+Returns
+
+automation report
+
+estimated hours saved
+
+automation score
+
+recommended systems
+
+The frontend should never calculate these values.
+
+Backend calculates everything.
+
+Automation Scoring Engine
+
+Create a simple scoring engine.
+
+Inputs
+
+Industry
+
+Lead Volume
+
+Manual Replies
+
+Appointment Booking
+
+CRM
+
+Follow-ups
+
+Outputs
+
+Automation Score
+
+0-100
+
+Estimated Weekly Hours Saved
+
+Suggested Automations
+
+Priority Level
+
+Low
+
+Medium
+
+High
+
+Critical
+
+Keep scoring logic isolated inside
+
+services/scoring.py
+
+Lead Capture
+
+When consultation form is submitted
+
+Backend should
+
+Validate data
+
+Store Lead
+
+Store Nova Session
+
+Create Consultation Request
+
+Send Email
+
+Return Success
+
+No frontend-only storage.
+
+Email Notifications
+
+When a consultation is booked
+
+Send an email.
+
+Subject
+
+New Consultation Request
+
+Email should contain
+
+Owner Name
+
+Business Name
+
+Email
+
+Phone
+
+Industry
+
+Problem
+
+Meeting Preference
+
+Automation Score
+
+Estimated Hours Saved
+
+Nova Recommendations
+
+Timestamp
+
+Source
+
+Also send the full conversation transcript.
+
+Confirmation Email
+
+Automatically send another email
+
+to the client.
+
+Example
+
+Hi John,
+
+Thanks for contacting us.
+
+Nova has prepared your automation assessment.
+
+We'll review your requirements and contact you within 24 hours.
+
+Regards,
+
+Agency Name
+
+Admin Dashboard API
+
+Prepare endpoints.
+
+GET
+
+/leads
+
+GET
+
+/leads/{id}
+
+GET
+
+/statistics
+
+GET
+
+/consultations
+
+PATCH
+
+/consultation/status
+
+DELETE
+
+/lead
+
+Dashboard not required yet.
+
+Only APIs.
+
+Analytics
+
+Track
+
+Visitors
+
+Nova Started
+
+Nova Completed
+
+Consultation Submitted
+
+Conversion Rate
+
+Industry Breakdown
+
+Average Automation Score
+
+Average Hours Saved
+
+Most Requested Service
+
+Store analytics separately.
+
+Logging
+
+Log every request.
+
+Log errors.
+
+Log Nova conversations.
+
+Log failed email sends.
+
+Use structured logging.
+
+Validation
+
+Every endpoint should validate
+
+Email
+
+Phone
+
+Industry
+
+Meeting Time
+
+Reject invalid requests.
+
+Return meaningful error messages.
+
+Security
+
+Enable
+
+CORS
+
+Rate limiting
+
+Input sanitization
+
+Request validation
+
+Environment variables
+
+Never expose secrets.
+
+Environment Variables
+DATABASE_URL=
+
+SMTP_HOST=
+
+SMTP_PORT=
+
+SMTP_USERNAME=
+
+SMTP_PASSWORD=
+
+FROM_EMAIL=
+
+ADMIN_EMAIL=
+
+SECRET_KEY=
+
+FRONTEND_URL=
+
+Never hardcode values.
+
+Docker
+
+Create
+
+Dockerfile
+
+docker-compose.yml
+
+Services
+
+Frontend
+
+Backend
+
+PostgreSQL
+
+pgAdmin
+
+One command should run everything.
+
+docker compose up
+API Documentation
+
+FastAPI Swagger
+
+must document
+
+every endpoint.
+
+Include examples.
+
+Future AI Compatibility
+
+The backend must already support replacing the rule-based Nova with an actual LLM.
+
+Current
+
+Frontend
+
+↓
+
+Questionnaire
+
+↓
+
+Scoring Engine
+
+Future
+
+Frontend
+
+↓
+
+LLM
+
+↓
+
+Memory
+
+↓
+
+Tool Calling
+
+↓
+
+Scoring Engine
+
+↓
+
+CRM
+
+Design so that migration requires minimal changes.

@@ -4,22 +4,49 @@ import { PhoneOff, UserX, Clock, MessageSquareOff } from 'lucide-react';
 import './ProblemSection.css';
 
 const problems = [
-  { icon: <PhoneOff size={32} />, title: 'Missed Calls', text: 'Customers call, you\'re busy. They call your competitor instead.' },
-  { icon: <UserX size={32} />, title: 'No-Shows', text: 'Without reminders, clients forget their appointments and you lose money.' },
-  { icon: <Clock size={32} />, title: 'Forgotten Follow-ups', text: 'You promise to text back with dates, but get caught up in work.' },
-  { icon: <MessageSquareOff size={32} />, title: 'Scattered Comms', text: 'DMs, WhatsApps, and texts are everywhere. Hard to keep track.' }
+  {
+    icon: <PhoneOff size={28} />,
+    title: 'Missed Business Calls',
+    problem: 'You are busy serving clients or on-site and cannot pick up the phone.',
+    cost: 'Immediate booking bounce. Impatient callers hang up and call your closest competitor.',
+    solution: 'Our AI agent instantly texts the missed caller a WhatsApp booking link.'
+  },
+  {
+    icon: <UserX size={28} />,
+    title: 'Costly Appointment No-Shows',
+    problem: 'Clients forget their slots because you don\'t have time to text reminders manually.',
+    cost: 'Dead time, wasted payroll, and hundreds of dollars in lost booking revenue.',
+    solution: 'Systematic WhatsApp reminders with interactive 1-click confirmation buttons.'
+  },
+  {
+    icon: <Clock size={28} />,
+    title: 'Forgotten Follow-ups',
+    problem: 'You promise to text back with date availability but get caught up in manual work.',
+    cost: 'Interested leads cool down, causing potential client relationships to fade.',
+    solution: 'Automated follow-up campaigns that nurture prospects until they successfully book.'
+  },
+  {
+    icon: <MessageSquareOff size={28} />,
+    title: 'Scattered Inbox Chaos',
+    problem: 'Managing inquiries split across Instagram, Facebook, SMS, work email, and WhatsApp.',
+    cost: 'Messages get completely lost. Frustrated prospects complain about slow replies.',
+    solution: 'One unified AI worker reads, qualifies, and schedules leads across all platforms.'
+  }
 ];
 
 export default function ProblemSection() {
   return (
     <section className="section problem-section bg-light">
       <div className="container">
-        <div className="problem-header">
-          <h2 className="heading-lg">Sound familiar?</h2>
+        
+        <div className="problem-header text-center">
+          <span className="section-eyebrow text-accent font-mono">THE PROBLEM</span>
+          <h2 className="heading-lg">Is Your Operations Inbox Leaking Revenue?</h2>
+          <p className="text-lg section-subtitle">Running a business is hard enough. Don't let administration work cap your growth.</p>
         </div>
         
         <div className="problem-grid">
-          {problems.map((problem, idx) => (
+          {problems.map((item, idx) => (
             <motion.div 
               key={idx} 
               className="problem-card"
@@ -28,11 +55,29 @@ export default function ProblemSection() {
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
             >
-              <div className="problem-icon">
-                {problem.icon}
+              <div className="problem-card-top">
+                <div className="problem-icon">
+                  {item.icon}
+                </div>
+                <h3 className="problem-title">{item.title}</h3>
               </div>
-              <h3 className="problem-title">{problem.title}</h3>
-              <p className="problem-text">{problem.text}</p>
+              
+              <div className="problem-card-body">
+                <div className="flow-step">
+                  <span className="flow-label font-mono">PROBLEM:</span>
+                  <p className="flow-text">{item.problem}</p>
+                </div>
+                
+                <div className="flow-step cost-step">
+                  <span className="flow-label font-mono">COST:</span>
+                  <p className="flow-text">{item.cost}</p>
+                </div>
+
+                <div className="flow-step solution-step">
+                  <span className="flow-label font-mono text-accent">SOLUTION:</span>
+                  <p className="flow-text">{item.solution}</p>
+                </div>
+              </div>
             </motion.div>
           ))}
         </div>

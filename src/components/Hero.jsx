@@ -16,13 +16,13 @@ export default function Hero() {
           transition={{ duration: 0.6 }}
         >
           <div className="hero-eyebrow text-accent font-mono">
-            AUTOMATION FOR LOCAL BUSINESSES
+            CUSTOM AI EMPLOYEES & AUTOMATIONS
           </div>
           <h1 className="heading-xl hero-title">
-            Experience Unmatched AI Automation
+            Your Business Should Work Even While You Sleep
           </h1>
           <p className="text-lg hero-subtitle">
-            Empower your business with our AI consultant, delivering precise task automation and rapid responses to elevate your productivity.
+            We build custom AI systems that answer customers, qualify leads, schedule appointments, and automate repetitive tasks 24/7 so you can focus on growing your business.
           </p>
           
           <div className="hero-cta-group">
@@ -34,8 +34,9 @@ export default function Hero() {
             </button>
             <button 
               className="btn btn-secondary"
+              onClick={() => document.getElementById('book-consultation')?.scrollIntoView({ behavior: 'smooth' })}
             >
-              Book a Consultation
+              Book Free Consultation
             </button>
           </div>
         </motion.div>
